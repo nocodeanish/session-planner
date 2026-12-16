@@ -1,0 +1,19 @@
+# One line per hand-off field: Heading|minimum characters|what goes in it and where to find it.
+# Read by handoff-new.sh (writes the template) and handoff-check.sh (enforces the minimums).
+# Minimums count characters after comments are removed. Adjust them after real use.
+Stage|5|One of plan, build, review, verify, research, admin or other, plus the issue or task in a few words.
+Model and effort|15|Model and effort for the next chat, and which source set them: project rule, CLAUDE.md, or model default. The effort source candidates below come from the script.
+Read first|10|Files the next chat must read before acting, one line each on why. Start from the hand-off candidates below, then add specs, plans and logs used in this chat.
+Task and real size|40|The task in one or two sentences, then its real size counted, not estimated: items done and not done, files, tickets.
+Why it matters|30|The reason for the task in the user's words, and what goes wrong if it is done badly. Look in the user's first messages in this chat.
+Decisions so far|40|Every decision the user made, each with its reason: a choice between options, a rejection, a correction. Search this session's transcript for them. Write none only after searching.
+Examples the user gave|10|The user's own examples, quoted, each with what it shows. If there are none, write: none given
+Standing asks|20|The user's standing asks in their words, each with where it lives or: not saved yet. A newer ask on the same question replaces the older one; say replaces.
+Open checks|10|What is unverified, promised, or waiting for the user, each with where its full text lives. Tag every status [read], [executed] or [verified by a fresh checker].
+Repo state|20|Filled by the script: branch, uncommitted files, unpushed commits. Add anything it printed as unavailable.
+Work in flight elsewhere|4|Other chats, another tool's round, background agents and their output files. Write none if there are none.
+Rule conflicts|4|Two rules that disagree: quote both, say which wins and why. Write none known after checking the project rules.
+Known traps|4|Mistakes made or nearly made in this chat, and things that look right but are not. Write none if there are none.
+Done looks like|30|The end state anyone can observe: what runs, what passes, which report exists.
+Constraints|10|What must not happen: files not to touch, approvals needed, cost limit, nothing published or installed.
+Subagent plan|4|Use or not, which agent and why. Write none if no subagent is planned.

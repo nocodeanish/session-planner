@@ -1,0 +1,32 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Repo agrees with itself
+        run: python3 -I scripts/check_repo.py
+      - name: Self-tests
+        run: |
+          bash scripts/test-handoff.sh
+          bash scripts/test-notes-nudge.sh
+      - name: Installer on an empty home folder
+        run: |
+          export HOME="$RUNNER_TEMP/home" && mkdir -p "$HOME"
+          DRY=1 bash install.sh && test ! -e "$HOME/.claude/skills"
+          bash install.sh
+          echo '{"nudge_tokens": [120000]}' > "$HOME/.claude/skills/session-planner/thresholds.json"
+          bash install.sh
+          grep -q 120000 "$HOME/.claude/skills/session-planner/thresholds.json"
+          test "$(grep -c 'session-planner:start' "$HOME/.claude/CLAUDE.md")" = 1
+          test ! -e "$HOME/.claude/settings.json"
+          bash "$HOME/.claude/skills/session-planner/scripts/handoff-check.sh" examples/handoff-full.md

@@ -1,0 +1,23 @@
+name: Share your numbers
+description: Token counts from your own logs, before and after installing. A rise is as useful as a fall.
+labels: ["measurement"]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of docs/data/count-tokens.py
+      description: It prints totals only. Read it before you paste.
+      render: text
+    validations: { required: true }
+  - type: input
+    id: work
+    attributes:
+      label: What kind of work was it?
+      placeholder: for example, a web app, many sub-agents
+    validations: { required: true }
+  - type: textarea
+    id: changed
+    attributes:
+      label: What else changed between the two periods?
+      description: Model, effort, Claude Code version, auto-compact setting, the kind of task.
+    validations: { required: true }

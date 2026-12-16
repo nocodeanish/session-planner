@@ -1,0 +1,11 @@
+{
+  "source": "Primer, GitHub's design system: @primer/primitives 11.10.1, MIT. Token names in docs/data/README.md",
+  "radius": {"small": 3, "medium": 6, "large": 12},
+  "space": {"xs": 4, "s": 8, "m": 16, "l": 24, "xl": 32},
+  "type": {"body": 14, "heading": 16, "title": 20, "figure": 32},
+  "motion": {"hover_ms": 100, "enter_ms": 300, "ease_out": "cubic-bezier(.3,.8,.6,1)"},
+  "brand": {"blue": "#0969da", "purple": "#8250df", "pink": "#bf3989", "text": "#ffffff", "ink": "#1f2328"},
+  "light": {"surface": "#ffffff", "footer": "#f6f8fa", "ink": "#1f2328", "soft": "#59636e", "border": "#d1d9e0", "stay": "#167e53", "compact": "#d43511", "fresh": "#006edb", "stay_long": "#b88700", "repo_a": "#894ceb", "repo_a_before": "#f1e5ff", "repo_b": "#ce2c85", "repo_b_before": "#ffe5f1", "other": "#808fa3"},
+  "dark": {"surface": "#151b23", "footer": "#0d1117", "ink": "#f0f6fc", "soft": "#9198a1", "border": "#3d444d", "stay": "#18915e", "compact": "#e1430e", "fresh": "#0576ff", "stay_long": "#b88700", "repo_a": "#975bf1", "repo_a_before": "#211047", "repo_b": "#d34591", "repo_b_before": "#2d1524", "other": "#576270"},
+  "terminal": {"surface": "#151b23", "ink": "#f0f6fc", "fail": "#ff7b72", "pass": "#56d364", "note": "#79c0ff", "prompt": "#ff80c8", "argument": "#e3b341"}
+}

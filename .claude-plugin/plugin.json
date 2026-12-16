@@ -1,0 +1,10 @@
+{
+  "name": "session-planner",
+  "version": "1.0.0",
+  "description": "Decides stay, compact or fresh chat at each stage end, picks model and effort, and writes a hand-off a script can check.",
+  "author": { "name": "Anish Gandhi", "url": "https://github.com/nocodeanish" },
+  "homepage": "https://github.com/nocodeanish/session-planner",
+  "repository": "https://github.com/nocodeanish/session-planner",
+  "license": "Apache-2.0",
+  "keywords": ["handoff", "context", "tokens", "compact", "subagents"]
+}

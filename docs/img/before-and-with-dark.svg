@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" width="760" height="408" role="img" aria-label="Tokens re-read per prompt, before and with session-planner" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><style>@media (prefers-reduced-motion: no-preference){@keyframes g{from{transform:scaleX(0)}}.g{transform-box:fill-box;transform-origin:left;animation:g 900ms cubic-bezier(.3,.8,.6,1) both}@keyframes f{from{opacity:0}}.f{animation:f 300ms cubic-bezier(.3,.8,.6,1) both}@keyframes w{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px)}}.w{animation:w 1500ms cubic-bezier(.3,.8,.6,1) both}}</style><defs><linearGradient id="b-before" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0969da"/><stop offset=".5" stop-color="#8250df"/><stop offset="1" stop-color="#bf3989"/></linearGradient></defs><rect x=".5" y=".5" width="759" height="407" rx="12" fill="#151b23"/><path d="M.5 360 H759.5 V395.5 a12 12 0 0 1 -12 12 H12.5 a12 12 0 0 1 -12 -12 z" fill="#0d1117"/><path d="M0 360 H760" stroke="#3d444d"/><rect x=".5" y=".5" width="759" height="407" rx="12" fill="none" stroke="#3d444d"/><rect x="24" y="24" width="40" height="40" rx="6" fill="url(#b-before)"/><g transform="translate(32 32) scale(1)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7" stroke-width="3"/></g>
+<text x="80.0" y="41.0" font-size="20" fill="#f0f6fc" text-anchor="start" font-weight="600" >Tokens re-read per prompt, before and with session-planner</text>
+<text x="80.0" y="62.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >One repo fell, the other rose. My own Claude Code logs.</text>
+<text x="24.0" y="112.0" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="600" >Repo A: heavy repo, many sub-agents</text>
+<text x="24.0" y="149.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >Before</text>
+<g class="g" style="animation-delay:0ms"><rect x="88.0" y="128" width="396.0" height="32" rx="6" fill="#211047" stroke="#975bf1" stroke-width="1"/></g>
+<text x="492.0" y="151.0" font-size="20" fill="#f0f6fc" text-anchor="start" font-weight="600" class="f" style="animation-delay:600ms">8.91M</text>
+<text x="24.0" y="189.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >With</text>
+<g class="g" style="animation-delay:150ms"><rect x="88.0" y="168" width="209.3" height="32" rx="6" fill="#975bf1" stroke="#975bf1" stroke-width="1"/></g>
+<text x="305.3" y="191.0" font-size="20" fill="#f0f6fc" text-anchor="start" font-weight="600" class="f" style="animation-delay:750ms">4.71M</text>
+<text x="736.0" y="159.0" font-size="32" fill="#f0f6fc" text-anchor="end" font-weight="600" >-47%</text>
+<text x="736.0" y="184.0" font-size="14" fill="#9198a1" text-anchor="end" font-weight="400" >range -65% to -16%</text>
+<text x="24.0" y="248.0" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="600" >Repo B: lighter repo, mostly one chat</text>
+<text x="24.0" y="285.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >Before</text>
+<g class="g" style="animation-delay:300ms"><rect x="88.0" y="264" width="73.3" height="32" rx="6" fill="#2d1524" stroke="#d34591" stroke-width="1"/></g>
+<text x="169.3" y="287.0" font-size="20" fill="#f0f6fc" text-anchor="start" font-weight="600" class="f" style="animation-delay:900ms">1.65M</text>
+<text x="24.0" y="325.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >With</text>
+<g class="g" style="animation-delay:450ms"><rect x="88.0" y="304" width="98.7" height="32" rx="6" fill="#d34591" stroke="#d34591" stroke-width="1"/></g>
+<text x="194.7" y="327.0" font-size="20" fill="#f0f6fc" text-anchor="start" font-weight="600" class="f" style="animation-delay:1050ms">2.22M</text>
+<text x="736.0" y="295.0" font-size="32" fill="#f0f6fc" text-anchor="end" font-weight="600" >+35%</text>
+<text x="736.0" y="320.0" font-size="14" fill="#9198a1" text-anchor="end" font-weight="400" >range -32% to +157%</text>
+<text x="24.0" y="389.0" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" >This does not prove the skill caused the change. Quality is not measured. Ranges are 95%.</text></svg>

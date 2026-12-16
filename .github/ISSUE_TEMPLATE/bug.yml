@@ -1,0 +1,21 @@
+name: Something is broken
+description: A script, the installer or the nudge does not work.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you run, and what happened?
+      description: Paste the command and its output, without private details.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: System and versions
+      placeholder: for example, macOS 15, Claude Code 2.1, python3 3.12
+    validations: { required: true }

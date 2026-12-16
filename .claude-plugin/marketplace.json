@@ -1,0 +1,12 @@
+{
+  "name": "session-planner",
+  "owner": { "name": "Anish Gandhi" },
+  "description": "The session-planner skill with its nudge hook and two sub-agents.",
+  "plugins": [
+    {
+      "name": "session-planner",
+      "source": "./",
+      "description": "Decides stay, compact or fresh chat at each stage end, picks model and effort, and writes a hand-off a script can check."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Context tokens in the main chat. Keep every value below your auto-compact point. Starting values: tune them from your own stage log (~/.claude/session-planner/log.tsv).",
+  "nudge_tokens": [
+    300000
+  ],
+  "break_seconds": 3600,
+  "break_min_tokens": 150000,
+  "status_fresh_at_next_stage": 250000,
+  "status_fresh_now": 300000,
+  "state_max_age_seconds": 300,
+  "state_keep_days": 14,
+  "tail_bytes": 4000000
+}

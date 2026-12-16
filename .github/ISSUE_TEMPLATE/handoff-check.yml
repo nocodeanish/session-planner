@@ -1,0 +1,24 @@
+name: The hand-off check got it wrong
+description: It passed a hand-off that was not enough, or failed a good one.
+labels: ["hand-off check"]
+body:
+  - type: markdown
+    attributes:
+      value: Change names, clients and private details before you paste.
+  - type: dropdown
+    id: direction
+    attributes:
+      label: What happened?
+      options: ["It passed, but the next chat was missing something", "It failed, but the hand-off was fine"]
+    validations: { required: true }
+  - type: textarea
+    id: heading
+    attributes:
+      label: The heading and its text
+      description: Only the part that matters.
+    validations: { required: true }
+  - type: textarea
+    id: missing
+    attributes:
+      label: What did the next chat need, or why was the text enough?
+    validations: { required: true }

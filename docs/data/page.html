@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>session-planner: the numbers</title>
+<meta name="description" content="Interactive charts for session-planner, a skill for Claude Code.">
+<style>
+:root{{{LIGHT}}--lift:0 0 0 1px #d1d9e040,0 6px 12px -3px #25292e0a,0 6px 18px 0 #25292e1f}
+@media (prefers-color-scheme:dark){:root{{{DARK}}--lift:0 0 0 1px #3d444d,0 6px 12px -3px #01040966,0 6px 18px 0 #01040966}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--footer);color:var(--ink);font:16px/1.5 {{FONT}}}
+main{max-width:808px;margin:0 auto;padding:24px}
+header{background:linear-gradient(135deg,{{BLUE}},{{PURPLE}} 50%,{{PINK}});color:#fff;border-radius:{{RADIUS}};padding:32px;margin-bottom:24px}
+h1{font-size:40px;line-height:1.25;font-weight:600;margin:0}
+header p{font-size:20px;margin:4px 0 24px}
+.button{display:inline-block;background:#fff;color:#1f2328;font-size:14px;font-weight:600;line-height:20px;padding:10px 16px;border-radius:{{CORNER}};text-decoration:none;transition:transform {{HOVER}},box-shadow {{HOVER}}}
+.button:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0d111766}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:16px;margin-bottom:24px}
+.card,figure{background:var(--surface);border-radius:{{RADIUS}};transition:transform {{HOVER}},box-shadow {{HOVER}}}
+.card{display:flex;gap:16px;align-items:center;border:1px solid var(--border);padding:16px;color:inherit;text-decoration:none}
+.card svg{flex:none}.card b{display:block;font-weight:600}.card small{display:block;color:var(--soft);font-size:14px;line-height:20px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+figure{margin:0 0 24px;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:640px;height:auto}
+figure:hover{box-shadow:var(--lift)}
+.m{cursor:pointer;transition:filter {{HOVER}},stroke-width {{HOVER}}}
+.m:hover,.m:focus-visible{filter:brightness(1.15) saturate(1.2);stroke:var(--ink);stroke-width:2}
+:focus-visible{outline:2px solid #0969da;outline-offset:2px}
+#tip{position:fixed;z-index:1;max-width:280px;padding:8px 12px;border-radius:{{CORNER}};background:#25292e;color:#fff;font-size:14px;line-height:20px;pointer-events:none;opacity:0;transition:opacity {{HOVER}}}
+#tip.on{opacity:1}
+footer{color:var(--soft);font-size:14px}footer a{color:inherit}
+@media (max-width:480px){main{padding:16px}header{padding:24px}h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+{{MOTION}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>session-planner</h1><p>A stage ends in Claude Code. What now?</p><a class="button" href="https://github.com/nocodeanish/session-planner">Open on GitHub</a></header>
+<nav class="choices" aria-label="The three choices">{{CHOICES}}</nav>
+{{CHARTS}}
+<footer>Point at a mark, tap it, or use the Tab key to see its numbers. One person, two repos, no control group. <a href="https://github.com/nocodeanish/session-planner/tree/main/docs/data">Data and method</a></footer>
+</main>
+<div id="tip" aria-hidden="true"></div>
+<script>
+const tip = document.getElementById('tip');
+function show(el) {
+  tip.textContent = el.dataset.tip;
+  const m = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+  const x = Math.min(innerWidth - t.width - 8, Math.max(8, m.left + m.width / 2 - t.width / 2));
+  const above = m.top - t.height - 8;
+  tip.style.left = x + 'px';
+  tip.style.top = (above > 8 ? above : m.bottom + 8) + 'px';
+  tip.classList.add('on');
+}
+const hide = () => tip.classList.remove('on');
+for (const el of document.querySelectorAll('.m')) {
+  el.addEventListener('pointerenter', () => show(el));
+  el.addEventListener('focus', () => show(el));
+  el.addEventListener('click', () => show(el));
+  el.addEventListener('pointerleave', hide);
+  el.addEventListener('blur', hide);
+}
+addEventListener('scroll', hide, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+</script>
+</body>
+</html>
