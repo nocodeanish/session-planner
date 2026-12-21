@@ -351,7 +351,9 @@ while IFS='|' read -r NAME MIN HELP; do
   fi
   if printf '%s\n' "$BODY" | grep -qE '^[[:space:]]*(([-*]|[0-9]+[.)])[[:space:]]+)?TODO'; then echo "FAIL $NAME: still TODO"; fail=$((fail+1)); continue; fi
   if [ "$NAME" = "Examples the user gave" ] && [ "$(printf '%s' "$BODY" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')" = "nonegiven" ]; then continue; fi
-  LEN=$(printf '%s' "$BODY" | tr -d '[:space:]' | wc -c | tr -d ' ')
+  # In UTF-8 each code point has one leading byte. Strip continuation
+  # bytes in the C locale so the count also works without a UTF-8 locale.
+  LEN=$(printf '%s' "$BODY" | tr -d '[:space:]' | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' ')
   if [ "$LEN" -lt "$MIN" ]; then echo "FAIL $NAME: too short ($LEN of $MIN characters)"; fail=$((fail+1)); fi
 done < <(grep -v '^#' "$FIELDS" | grep -v '^$')
 if [ "$fail" -gt 0 ]; then echo "hand-off check: $fail of $total headings fail"; exit 1; fi
@@ -415,6 +417,12 @@ printf '%s' "$OUT" | grep -q 'FAIL Decisions so far: too short'; t "short headin
 # "none given" passes
 awk '/^## Examples the user gave/{print; print "none given"; skip=1; next} /^## /{skip=0} !skip' "$FULL" > "$T/none.md"
 bash "$HERE/handoff-check.sh" "$T/none.md" >/dev/null; t "'none given' passes" $? 0
+# A heading with a 40-character minimum must count UTF-8 characters, not bytes.
+for count in 20 40; do
+  awk -v n="$count" '/^## Decisions so far/ {print; for(i=0;i<n;i++) printf "字"; print ""; skip=1; next} /^## / {skip=0} !skip' "$FULL" > "$T/unicode.md"
+  want=1; [ "$count" = 40 ] && want=0
+  LC_ALL=C bash "$HERE/handoff-check.sh" "$T/unicode.md" >/dev/null; t "$count Chinese characters in C locale" $? "$want"
+done
 # Drift: SKILL.md names every field
 if [ -f "$HERE/../SKILL.md" ]; then
   miss=0; while IFS='|' read -r NAME _; do grep -qF "$NAME" "$HERE/../SKILL.md" || { echo "SKILL.md lacks: $NAME"; miss=1; }; done < <(grep -v '^#' "$HERE/handoff-fields.txt" | grep -v '^$')
